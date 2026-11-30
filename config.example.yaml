@@ -3,7 +3,7 @@
 dry_run: true            # true = no real API calls, no real emails, no real invoices
 
 business:
-  name: "Your Studio Name"            # who the email is from (must be accurate - CAN-SPAM)
+  name: "Storefront Studio"           # who the email is from (must be accurate - CAN-SPAM)
   sender_name: "Dani"
   sender_email: "you@yourdomain.com"  # PLACEHOLDER: Dani is creating a dedicated address for this
   reply_to: "you@yourdomain.com"
