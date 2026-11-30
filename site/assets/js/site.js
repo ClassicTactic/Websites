@@ -8,6 +8,8 @@
   });
   document.querySelectorAll("a[data-mailto]").forEach(function (a) { if (c.email) a.href = "mailto:" + c.email; });
   document.querySelectorAll("a[data-tel]").forEach(function (a) { if (c.phone) a.href = "tel:" + c.phone.replace(/[^\d+]/g, ""); });
+  // Phone is optional: only show phone items when a business line is configured.
+  document.querySelectorAll("[data-phone-item]").forEach(function (el) { el.hidden = !c.phone; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // Mobile nav
@@ -32,16 +34,20 @@
   var status = form.querySelector(".form-status");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (form.querySelector("[name=website]").value) return; // honeypot
+    if (form.querySelector("[name=botcheck]").checked) return; // honeypot: only bots tick it
+    var key = form.querySelector("[name=access_key]");
+    if (key && c.formAccessKey) key.value = c.formAccessKey;
     var data = new FormData(form);
     var body = ["Name: " + data.get("name"), "Business: " + data.get("business"),
       "Type: " + data.get("type"), "Phone: " + data.get("phone"), "Email: " + data.get("email"),
       "Hosting preference: " + data.get("hosting"), "", data.get("message") || ""].join("\n");
-    if (c.formEndpoint) {
+    if (c.formEndpoint && c.formAccessKey) {
       status.textContent = "Sending…";
       fetch(c.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) {
-          if (!r.ok) throw new Error();
+          return r.json().then(function (j) { if (!r.ok || j.success === false) throw new Error(); });
+        })
+        .then(function () {
           form.reset();
           status.textContent = "Thanks! We got your details and will reply within one business day.";
         })

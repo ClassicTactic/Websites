@@ -23,14 +23,24 @@ The business name is **Storefront Studio**. The domain and email haven't been ch
 
 - Domain: `yourbrand.com`
 - Email: `hello@yourbrand.com`
-- Phone: `(239) 555-0100` (555 numbers are fictional)
+- Phone: none. The site shows no phone number until `phone` is set in `config.js` (use a business line, never a personal number)
+- Web3Forms access key: empty (see below)
 - Hosting & care price: `$25`/month
 
 Change them in `assets/js/config.js` (pages update automatically), then search-and-replace the same strings in the HTML so search engines and no-JavaScript visitors see the real values.
 
-## Inquiry form
+## "Leave a message" form
 
-With `formEndpoint` empty, the form opens the visitor's email app with their details filled in. To receive submissions directly, create a free form endpoint (Formspree, Basin, Netlify Forms) or point it at the pipeline server, and paste the URL into `formEndpoint`.
+Messages from the contact form are emailed to the business inbox through [Web3Forms](https://web3forms.com) (free tier, no server needed):
+
+1. Sign up at web3forms.com with the business email address and copy the access key.
+2. Paste it into `formAccessKey` in `assets/js/config.js`.
+
+The key is safe to publish (it can only send mail to the address it was created with). A hidden `botcheck` honeypot field blocks most spam bots. Until a key is set, the form opens the visitor's email app addressed to `email` instead.
+
+## Optional business phone line
+
+No phone is shown by default. If you later get a business line, put it in `phone` in `config.js` and the phone links appear in the contact section and footer. Pick a service that emails voicemail transcripts so calls land in the same inbox as form messages (options are compared in PR #2).
 
 ## Example pages
 

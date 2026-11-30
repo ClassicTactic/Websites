@@ -118,7 +118,7 @@
           <p class="lede">No meetings to schedule, no tech to learn. We do the work and you approve it.</p>
         </div>
         <ol class="steps">
-          <li><h3>Tell us about your business</h3><p>Send the form below or reply to our email. Your services, area, hours and anything that makes you different.</p></li>
+          <li><h3>Tell us about your business</h3><p>Leave a message with the form below or reply to our email. Your services, area, hours and anything that makes you different.</p></li>
           <li><h3>We build your draft</h3><p>We write the wording and design the site using your details, your photos if you have them, and your Google reviews.</p></li>
           <li><h3>You review it</h3><p>You get a private preview link. Ask for changes until it feels right. Two rounds of edits are included.</p></li>
           <li><h3>Pay and go live</h3><p>Once you're happy, pay the $500 invoice and we put the site live on your domain, or hand you the files.</p></li>
@@ -237,12 +237,12 @@
     <section id="contact" class="band" style="background: var(--sand-deep)">
       <div class="wrap contact-grid">
         <div>
-          <span class="eyebrow">Get started</span>
+          <span class="eyebrow">Leave us a message</span>
           <h2>Tell us about your business</h2>
-          <p class="lede">Fill this in and we'll reply within one business day with next steps. There's no cost and no obligation until you've seen your draft.</p>
+          <p class="lede">No phone tag. Leave a message here and it goes straight to our inbox. We reply within one business day with next steps, and there's no cost or obligation until you've seen your draft.</p>
           <ul class="contact-direct">
             <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Email</small><a href="mailto:hello@yourbrand.com" data-mailto data-email>hello@yourbrand.com</a></div></li>
-            <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Phone</small><a href="tel:2395550100" data-tel data-phone>(239) 555-0100</a></div></li>
+            <li data-phone-item hidden><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Business line &middot; voicemail</small><a href="#" data-tel data-phone></a></div></li>
             <li><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Serving</small><strong>Naples &amp; Collier County, FL</strong></div></li>
           </ul>
         </div>
@@ -276,8 +276,12 @@
             </div>
           </fieldset>
           <div class="field"><label for="f-message">Anything we should know? <span style="font-weight:500;color:var(--muted)">(optional)</span></label><textarea id="f-message" name="message" rows="4" placeholder="Services you offer, areas you cover, a Facebook or Google link, a site you like the look of…"></textarea></div>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-primary" type="submit">Send my details</button>
+          <!-- Spam honeypot: hidden from people, bots fill it in. Web3Forms rejects any submission where it is checked. -->
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="access_key" value="">
+          <input type="hidden" name="subject" value="New website inquiry">
+          <input type="hidden" name="from_name" value="Storefront Studio website">
+          <button class="btn btn-primary" type="submit">Send my message</button>
           <p class="form-status" role="status" aria-live="polite"></p>
           <p class="form-fine">We'll only use your details to reply about your website. No spam, no sharing.</p>
         </form>
@@ -314,9 +318,10 @@
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:hello@yourbrand.com" data-mailto data-email>hello@yourbrand.com</a></li>
-          <li><a href="tel:2395550100" data-tel data-phone>(239) 555-0100</a></li>
+          <li data-phone-item hidden><a href="#" data-tel data-phone></a></li>
+          <li><a href="#contact">Leave us a message</a></li>
           <li>Naples, FL</li>
-          <li><a href="#contact">Request a website</a></li>
+          
         </ul>
       </div>
       <div class="footer-base">&copy; <span data-year>2026</span> <span data-brand>Storefront Studio</span>. All rights reserved.</div>
