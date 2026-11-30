@@ -1,0 +1,101 @@
+[
+ {
+  "id": "fx_plumb_1",
+  "displayName": {
+   "text": "Gulf Breeze Pool Care"
+  },
+  "formattedAddress": "412 Oak St, Naples, FL",
+  "nationalPhoneNumber": "(239) 201-3344",
+  "primaryTypeDisplayName": {
+   "text": "Pool cleaning service"
+  },
+  "rating": 4.8,
+  "userRatingCount": 63,
+  "businessStatus": "OPERATIONAL",
+  "googleMapsUri": "https://maps.google.com/?cid=1",
+  "email": "owner@gulfbreezepools.example",
+  "_q": "pool cleaning service"
+ },
+ {
+  "id": "fx_plumb_2",
+  "displayName": {
+   "text": "DrainPros Inc"
+  },
+  "formattedAddress": "9 Elm Ave, Naples, FL",
+  "nationalPhoneNumber": "(239) 201-9000",
+  "websiteUri": "https://drainpros.example.com",
+  "primaryTypeDisplayName": {
+   "text": "Pool cleaning service"
+  },
+  "rating": 4.1,
+  "userRatingCount": 210,
+  "businessStatus": "OPERATIONAL",
+  "_q": "pool cleaning service"
+ },
+ {
+  "id": "fx_salon_1",
+  "displayName": {
+   "text": "Shear Magic Hair Studio"
+  },
+  "formattedAddress": "77 5th Ave S, Naples, FL",
+  "nationalPhoneNumber": "(239) 410-1212",
+  "websiteUri": "https://www.facebook.com/shearmagicstudio",
+  "primaryTypeDisplayName": {
+   "text": "Nail salon"
+  },
+  "rating": 4.9,
+  "userRatingCount": 128,
+  "businessStatus": "OPERATIONAL",
+  "googleMapsUri": "https://maps.google.com/?cid=2",
+  "email": "shearmagic@mail.example",
+  "_q": "nail salon"
+ },
+ {
+  "id": "fx_land_1",
+  "displayName": {
+   "text": "Green Acres Landscaping"
+  },
+  "formattedAddress": "1200 Golden Gate Pkwy, Naples, FL",
+  "nationalPhoneNumber": "(239) 777-0101",
+  "primaryTypeDisplayName": {
+   "text": "Lawn care service"
+  },
+  "rating": 4.6,
+  "userRatingCount": 41,
+  "businessStatus": "OPERATIONAL",
+  "googleMapsUri": "https://maps.google.com/?cid=3",
+  "_q": "lawn care service"
+ },
+ {
+  "id": "fx_auto_1",
+  "displayName": {
+   "text": "Joe's Auto Repair"
+  },
+  "formattedAddress": "55 Airport-Pulling Rd, Naples, FL",
+  "nationalPhoneNumber": "(239) 333-4545",
+  "primaryTypeDisplayName": {
+   "text": "Car detailing service"
+  },
+  "rating": 4.4,
+  "userRatingCount": 2,
+  "businessStatus": "OPERATIONAL",
+  "_q": "mobile auto detailing"
+ },
+ {
+  "id": "fx_bake_1",
+  "displayName": {
+   "text": "Sunrise Pressure Washing"
+  },
+  "formattedAddress": "30 Tamiami Trl N, Naples, FL",
+  "nationalPhoneNumber": "(239) 909-2323",
+  "primaryTypeDisplayName": {
+   "text": "Pressure washing service"
+  },
+  "rating": 4.7,
+  "userRatingCount": 89,
+  "businessStatus": "OPERATIONAL",
+  "googleMapsUri": "https://maps.google.com/?cid=4",
+  "email": "hello@sunrisepw.example",
+  "_q": "pressure washing"
+ }
+]

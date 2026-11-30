@@ -1,0 +1,66 @@
+# Copy to config.yaml and fill in. Secrets go in .env (see .env.example), not here.
+
+dry_run: true            # true = no real API calls, no real emails, no real invoices
+
+business:
+  name: "Storefront Studio"           # who the email is from (must be accurate - CAN-SPAM)
+  sender_name: "Dani"
+  sender_email: "you@yourdomain.com"  # PLACEHOLDER: Dani is creating a dedicated address for this
+  reply_to: "you@yourdomain.com"
+  physical_address: ""                # REQUIRED for live sends (street address or registered PO box)
+  public_base_url: "http://localhost:5000"   # where decks, previews, unsubscribe links are served
+
+search:
+  center: {lat: 26.1420, lng: -81.7948}   # Naples, FL
+  radius_m: 25000                     # ~15 miles: Naples, East Naples, North Naples, Golden Gate
+  # Picked for likely reply rate: owner-operated service businesses where the owner reads the email,
+  # customers search "near me" before calling, and many run off a Facebook page or nothing at all.
+  queries:
+    - "pool cleaning service"
+    - "lawn care service"
+    - "pressure washing"
+    - "house cleaning service"
+    - "handyman"
+    - "pool cage screen repair"
+    - "mobile auto detailing"
+    - "pest control"
+    - "house painter"
+    - "barber shop"
+    - "nail salon"
+    - "boat detailing"
+  min_reviews: 5                      # skip listings that look abandoned
+  max_results_per_query: 20
+
+pricing:
+  currency: "usd"
+  setup_fee_cents: 50000              # $500 one-time build (intro price while we build up reviews)
+  invoice_days_until_due: 14
+  hosting_monthly_cents: 2500         # optional: we host + maintain for $25/month (PLACEHOLDER: Dani to confirm)
+  fee_change_notice_days: 30          # written notice before a hosting fee increase
+  transfer_grace_days: 30             # after a free transfer we keep the site up this long so they can move it
+
+outreach:
+  daily_send_cap: 25
+  max_followups: 1
+  followup_after_days: 5
+
+branding:                             # optional add-on for businesses with no logo/brand
+  enabled: true
+  package_fee_cents: 25000            # $250 logo + brand graphics (PLACEHOLDER)
+  # Who owns the brand work we create. Have a lawyer review before using either with real customers.
+  #   "royalty":        we keep ownership; they get an exclusive license + pay a % of annual net profit
+  #                     above the threshold; they can buy full ownership anytime for buyout_cents
+  #   "license_buyout": simpler: they get an exclusive license with the fee and can buy full ownership
+  #                     anytime for buyout_cents; no revenue share
+  ownership_model: "license_buyout"   # chosen 2026-11-30; "royalty" kept as an option
+  royalty_percent: 2                  # PLACEHOLDER
+  royalty_profit_threshold_cents: 10000000   # $100,000 annual net profit (PLACEHOLDER)
+  buyout_cents: 200000                # $2,000 to buy full ownership of the brand assets (PLACEHOLDER)
+
+approvals:                            # human-in-the-loop gates. Default ON.
+  outbound_email: true                # every outgoing email waits for approval
+  invoice: true                       # invoices wait for approval before they're sent
+  release: true                       # site release waits for approval even after payment
+
+claude:
+  model: "claude-opus-5-5"
