@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gulfline Plumbing &amp; Drain | Naples, FL Plumber (Example Site)</title>
+  <meta name="description" content="Example website for a Naples, FL plumbing company: emergency service, water heaters, drains, leak detection and repiping.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy: #0b2545; --blue: #1e6fd9; --blue-soft: #e8f1fd; --yellow: #ffc93c; --ink: #13213a; --muted: #5b6b82; --line: #dfe6f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    h1, h2, h3 { font-family: Archivo, sans-serif; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.01em; }
+    a { color: var(--blue); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .topbar { background: var(--yellow); color: var(--navy); font-weight: 700; font-size: .92rem; text-align: center; padding: 8px 12px; }
+    .topbar a { color: var(--navy); }
+    header { background: var(--navy); color: #fff; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .brand b { font-family: Archivo, sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: .01em; display: block; line-height: 1; }
+    .brand small { color: #9fb7d6; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+    nav { display: flex; gap: 26px; }
+    nav a { color: #d6e2f2; text-decoration: none; font-weight: 600; font-size: .95rem; }
+    nav a:hover { color: #fff; }
+    .call { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--navy); font-weight: 800; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-family: Archivo, sans-serif; font-size: 1.05rem; white-space: nowrap; }
+    .call:hover { background: #ffd666; }
+    .hero { background: linear-gradient(115deg, var(--navy) 0%, #123b6d 58%, #1e6fd9 130%); color: #fff; padding: 72px 0 96px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 520px; height: 520px; border-radius: 50%; border: 60px solid rgba(255,255,255,.05); }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-bottom: 20px; }
+    .badge i { width: 8px; height: 8px; background: #3ee07f; border-radius: 50%; box-shadow: 0 0 0 4px rgba(62,224,127,.25); }
+    .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); font-weight: 900; }
+    .hero h1 span { color: var(--yellow); }
+    .hero p { font-size: 1.18rem; color: #c9d8ec; max-width: 560px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0 32px; }
+    .btn-outline { display: inline-flex; align-items: center; padding: 12px 20px; border: 2px solid rgba(255,255,255,.5); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; }
+    .proof { display: flex; gap: 28px; flex-wrap: wrap; }
+    .proof div { font-size: .88rem; color: #9fb7d6; }
+    .proof strong { display: block; color: #fff; font-family: Archivo, sans-serif; font-size: 1.6rem; }
+    .quote-card { background: #fff; color: var(--ink); border-radius: 14px; padding: 28px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+    .quote-card h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .quote-card p { color: var(--muted); font-size: .93rem; margin: 0 0 16px; }
+    label { display: block; font-weight: 600; font-size: .85rem; margin: 0 0 5px; }
+    input, select, textarea { width: 100%; font: inherit; font-size: .97rem; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 8px; margin-bottom: 12px; background: #fafcff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    button.submit { width: 100%; background: var(--blue); color: #fff; border: 0; padding: 14px; font: 800 1.02rem Archivo, sans-serif; border-radius: 8px; cursor: pointer; }
+    button.submit:hover { background: #1559b3; }
+    .trust { border-bottom: 1px solid var(--line); }
+    .trust .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 26px 22px; }
+    .trust div { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: .95rem; }
+    .trust svg { flex: none; color: var(--blue); }
+    section { padding: 84px 0; }
+    .kicker { color: var(--blue); font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    h2.big { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-weight: 800; color: var(--navy); }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .svc { border: 1px solid var(--line); border-radius: 12px; padding: 26px; transition: .2s; background: #fff; }
+    .svc:hover { border-color: var(--blue); box-shadow: 0 14px 30px -18px rgba(30,111,217,.5); }
+    .svc .ic { width: 52px; height: 52px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; margin-bottom: 16px; }
+    .svc h3 { font-size: 1.2rem; color: var(--navy); }
+    .svc p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .why { background: var(--blue-soft); }
+    .why .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .why ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; }
+    .why li { display: flex; gap: 14px; }
+    .why li b { display: block; color: var(--navy); }
+    .why li span { color: var(--muted); font-size: .95rem; }
+    .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--yellow); font: 800 .95rem Archivo, sans-serif; display: grid; place-items: center; }
+    .van { background: var(--navy); border-radius: 18px; padding: 28px; position: relative; overflow: hidden; }
+    .van svg { width: 100%; height: auto; display: block; }
+    .area .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+    .towns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .towns span { background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .93rem; }
+    .map { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+    .reviews { background: var(--navy); color: #fff; }
+    .reviews h2 { color: #fff; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+    .rev { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 26px; }
+    .stars { color: var(--yellow); letter-spacing: 3px; font-size: 1.1rem; }
+    .rev p { color: #d6e2f2; }
+    .rev b { font-size: .92rem; }
+    .rating-line { display: flex; align-items: center; gap: 12px; color: #9fb7d6; }
+    .rating-line strong { font: 900 2.4rem Archivo, sans-serif; color: #fff; }
+    .cta { background: var(--yellow); text-align: center; padding: 64px 0; }
+    .cta h2 { color: var(--navy); font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 900; }
+    .cta .call { background: var(--navy); color: #fff; font-size: 1.3rem; padding: 16px 28px; }
+    footer { background: #071a31; color: #8ea5c3; padding: 44px 0; font-size: .92rem; }
+    footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+    footer h4 { color: #fff; margin: 0 0 10px; font-family: Archivo, sans-serif; }
+    footer p { margin: 0 0 6px; }
+    footer a { color: #c9d8ec; text-decoration: none; }
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero .wrap, .why .wrap, .area .wrap { grid-template-columns: 1fr; }
+      .services, .rev-grid { grid-template-columns: 1fr 1fr; }
+      .trust .wrap { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 16px; }
+      header .wrap { height: 66px; }
+      .brand small { display: none; }
+      .call { padding: 10px 14px; font-size: .95rem; }
+      .call .t { display: none; }
+      .hero { padding: 48px 0 64px; }
+      .services, .rev-grid, footer .wrap { grid-template-columns: 1fr; }
+      .trust .wrap { padding: 20px 16px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Burst pipe or no hot water? We answer 24/7. <a href="tel:2395550142">Call (239) 555-0142</a></div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#">
+        <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#1e6fd9"/><path d="M24 9c5 7 10 12.5 10 18.5a10 10 0 0 1-20 0C14 21.5 19 16 24 9z" fill="#fff"/><path d="M20 28a4 4 0 0 0 4 4" stroke="#1e6fd9" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <span><b>GULFLINE</b><small>Plumbing &amp; Drain</small></span>
+      </a>
+      <nav><a href="#services">Services</a><a href="#why">Why us</a><a href="#area">Service area</a><a href="#reviews">Reviews</a></nav>
+      <a class="call" href="tel:2395550142"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t">(239) 555-0142</span><span class="m" hidden>Call</span></a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge"><i></i> Plumbers on call now in Naples</span>
+        <h1>Fast, honest plumbing for <span>Naples homes</span> &amp; businesses.</h1>
+        <p>Leaks, clogs, water heaters and repipes, fixed right the first time. Upfront pricing before we start, and a clean-up when we're done.</p>
+        <div class="hero-cta">
+          <a class="call" href="tel:2395550142">Call now: (239) 555-0142</a>
+          <a class="btn-outline" href="#quote">Get a free quote</a>
+        </div>
+        <div class="proof">
+          <div><strong>4.9&#9733;</strong>212 Google reviews</div>
+          <div><strong>60 min</strong>Typical emergency arrival</div>
+          <div><strong>18 yrs</strong>Serving Collier County</div>
+        </div>
+      </div>
+      <form class="quote-card" id="quote">
+        <h2>Request a free quote</h2>
+        <p>Tell us what's going on. We reply within the hour during business hours.</p>
+        <label for="q-name">Name</label><input id="q-name" placeholder="Jane Smith">
+        <label for="q-phone">Phone</label><input id="q-phone" type="tel" placeholder="(239) 555-0000">
+        <label for="q-svc">What do you need?</label>
+        <select id="q-svc"><option>Leak or burst pipe</option><option>Clogged drain</option><option>Water heater</option><option>Toilet or faucet</option><option>Repipe</option><option>Something else</option></select>
+        <button class="submit" type="submit">Get my quote</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Licensed &amp; insured</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>24/7 emergency service</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Upfront, flat-rate pricing</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1-year workmanship warranty</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <span class="kicker">What we fix</span>
+      <h2 class="big">Plumbing services</h2>
+      <div class="services">
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.7c3.4 4.7 6 8.3 6 11.3a6 6 0 0 1-12 0c0-3 2.6-6.6 6-11.3z"/></svg></div><h3>Leak detection &amp; repair</h3><p>Slab leaks, hidden leaks and burst pipes found fast with electronic detection, without tearing up your home.</p></div>
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 17h4M12 6v6"/></svg></div><h3>Water heaters</h3><p>Repair and same-day replacement of tank and tankless water heaters, gas or electric.</p></div>
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Drain cleaning</h3><p>Kitchen, bath and main line clogs cleared with snaking and hydro-jetting.</p></div>
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h6l2-3 4 6 2-3h6"/></svg></div><h3>Sewer camera inspection</h3><p>See exactly what's in your line before you pay for a fix. Great before buying a home.</p></div>
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div><h3>Whole-home repiping</h3><p>Replace aging polybutylene or galvanized pipes with PEX or copper, usually in 2 to 3 days.</p></div>
+        <div class="svc"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v5a5 5 0 0 0 10 0V4"/><path d="M12 14v7M8 21h8"/></svg></div><h3>Fixtures &amp; toilets</h3><p>Faucets, toilets, garbage disposals and shower valves installed and repaired.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Why Gulfline</span>
+        <h2 class="big">The plumber your neighbors call back.</h2>
+        <ul>
+          <li><span class="num">1</span><div><b>You know the price first</b><span>We quote a flat price before any work begins. No overtime surprises.</span></div></li>
+          <li><span class="num">2</span><div><b>On time, or we call ahead</b><span>Two-hour arrival windows and a text when your plumber is on the way.</span></div></li>
+          <li><span class="num">3</span><div><b>We treat your home like ours</b><span>Shoe covers, drop cloths, and we clean up before we leave.</span></div></li>
+          <li><span class="num">4</span><div><b>Work that's guaranteed</b><span>Every repair comes with a one-year workmanship warranty.</span></div></li>
+        </ul>
+      </div>
+      <div class="van" aria-hidden="true">
+        <svg viewBox="0 0 400 240"><rect x="0" y="190" width="400" height="50" fill="#123b6d"/><rect x="30" y="80" width="250" height="110" rx="10" fill="#fff"/><path d="M280 110h50l40 40v40H280z" fill="#fff"/><path d="M290 118h36l28 30h-64z" fill="#9fc4f2"/><rect x="30" y="140" width="340" height="14" fill="#1e6fd9"/><circle cx="100" cy="195" r="26" fill="#0b2545"/><circle cx="100" cy="195" r="11" fill="#9fb7d6"/><circle cx="310" cy="195" r="26" fill="#0b2545"/><circle cx="310" cy="195" r="11" fill="#9fb7d6"/><text x="50" y="118" font-family="Archivo, sans-serif" font-weight="900" font-size="30" fill="#0b2545">GULFLINE</text><text x="52" y="136" font-family="Inter, sans-serif" font-weight="600" font-size="12" fill="#1e6fd9">PLUMBING &amp; DRAIN · 24/7</text><circle cx="340" cy="40" r="22" fill="#ffc93c"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Service area</span>
+        <h2 class="big">Proudly serving Collier &amp; south Lee County</h2>
+        <p style="color: var(--muted)">No trip charge anywhere in our service area. Not sure if we cover you? Give us a call.</p>
+        <div class="towns"><span>Naples</span><span>Golden Gate</span><span>Pelican Bay</span><span>Vineyards</span><span>Marco Island</span><span>North Naples</span><span>Bonita Springs</span><span>Estero</span><span>Ave Maria</span></div>
+      </div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 520 340" style="display:block;width:100%;height:auto"><rect width="520" height="340" fill="#dbe9f9"/><path d="M180 0h340v340H120c20-40 10-80 30-120s20-80 10-120S170 30 180 0z" fill="#eef3ea"/><path d="M180 0c-10 30 10 60 0 100s-20 80-30 120-10 80-30 120" stroke="#f6e7b8" stroke-width="10" fill="none"/><g stroke="#cfd9c8" stroke-width="3"><path d="M200 60h320M190 140h330M170 220h350M150 300h370M260 0v340M380 0v340"/></g><circle cx="290" cy="170" r="110" fill="#1e6fd9" fill-opacity=".14" stroke="#1e6fd9" stroke-width="2" stroke-dasharray="6 6"/><circle cx="290" cy="170" r="10" fill="#1e6fd9"/><circle cx="290" cy="170" r="20" fill="none" stroke="#1e6fd9" stroke-width="2"/><text x="306" y="166" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="#0b2545">Naples</text><text x="300" y="60" font-family="Inter, sans-serif" font-size="12" fill="#5b6b82">Bonita Springs</text><text x="210" y="300" font-family="Inter, sans-serif" font-size="12" fill="#5b6b82">Marco Island</text><text x="40" y="180" font-family="Inter, sans-serif" font-style="italic" font-size="14" fill="#6a8fbf">Gulf of Mexico</text></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="rating-line"><strong>4.9</strong><span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>Average from 212 Google reviews</span></div>
+      <h2 class="big" style="margin-top: 18px">What Naples homeowners say</h2>
+      <div class="rev-grid">
+        <div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Water heater died on a Sunday morning. They were here before noon and had a new one in by 3. Price was exactly what they quoted on the phone."</p><b>Linda M., Pelican Bay</b></div>
+        <div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Found a slab leak two other companies missed. Didn't push us into a full repipe either. Honest people."</p><b>Carlos R., Golden Gate</b></div>
+        <div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Showed up on time, wore shoe covers, cleaned up after. Our kitchen drain hasn't drained this fast in years."</p><b>Pat &amp; Dee K., Vineyards</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Plumbing problem? Let's fix it today.</h2>
+      <p style="color: var(--navy); font-weight: 600; margin-bottom: 26px">Real people answer 24 hours a day, 7 days a week.</p>
+      <a class="call" href="tel:2395550142">Call (239) 555-0142</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div><h4>Gulfline Plumbing &amp; Drain</h4><p>Residential &amp; commercial plumbing in Naples, FL.</p><p>License #CFC-EXAMPLE</p></div>
+      <div><h4>Contact</h4><p><a href="tel:2395550142">(239) 555-0142</a></p><p>1200 Example Blvd, Naples, FL 34102</p></div>
+      <div><h4>Hours</h4><p>Office: Mon to Fri, 7am to 6pm</p><p>Emergency: 24/7</p></div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/demo-bar.js" data-type="plumber"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Crumb Bakery | Fresh Bread, Pastries &amp; Custom Cakes in Naples (Example Site)</title>
+  <meta name="description" content="Example website for a Naples bakery and café: daily bread, pastries, coffee and custom cake orders.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream: #fbf3e4; --cream-2: #f4e6cc; --brown: #4a2c1d; --brown-2: #7a4e33; --orange: #e8833a; --sage: #8aa17c; --ink: #3a2418; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+    h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.1; margin: 0 0 .45em; color: var(--brown); }
+    .hand { font-family: Caveat, cursive; color: var(--orange); font-size: 1.6rem; line-height: 1; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 84px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brown); font-family: "Young Serif", serif; font-size: 1.4rem; }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { color: var(--brown); text-decoration: none; font-weight: 500; }
+    .btn { display: inline-block; background: var(--brown); color: var(--cream); text-decoration: none; padding: 13px 24px; border-radius: 999px; font-weight: 700; border: 0; font: 700 1rem "DM Sans", sans-serif; cursor: pointer; }
+    .btn:hover { background: #3a2216; }
+    .btn.orange { background: var(--orange); color: #fff; }
+    .btn.orange:hover { background: #d4712a; }
+    .open-now { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .88rem; color: var(--sage); box-shadow: 0 4px 14px -6px rgba(74,44,29,.3); }
+    .open-now i { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+    .hero { padding: 40px 0 90px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-top: 18px; }
+    .hero p { font-size: 1.15rem; color: var(--brown-2); max-width: 470px; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .plate { position: relative; }
+    .plate svg { width: 100%; height: auto; display: block; }
+    .sticker { position: absolute; left: 2%; top: 4%; width: 120px; height: 120px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; text-align: center; font-family: Caveat, cursive; font-size: 1.5rem; line-height: 1; transform: rotate(-10deg); box-shadow: 0 10px 20px -8px rgba(0,0,0,.3); }
+    section { padding: 84px 0; }
+    .center { text-align: center; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .today { background: var(--brown); color: var(--cream); }
+    .today h2 { color: var(--cream); }
+    .specials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+    .sp { background: rgba(255,255,255,.06); border: 1px dashed rgba(251,243,228,.3); border-radius: 16px; padding: 22px; text-align: center; }
+    .sp .emoji { width: 84px; height: 84px; margin: 0 auto 12px; }
+    .sp h3 { color: var(--cream); font-size: 1.15rem; margin-bottom: 4px; }
+    .sp p { margin: 0; font-size: .9rem; color: #d9c6ad; }
+    .sp .pr { color: var(--orange); font-weight: 700; margin-top: 6px; display: block; }
+    .menu-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+    .menu-col { background: #fff; border-radius: 20px; padding: 30px 28px; box-shadow: 0 14px 30px -20px rgba(74,44,29,.35); }
+    .menu-col h3 { font-size: 1.6rem; border-bottom: 2px solid var(--cream-2); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .mi { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #eadbc2; }
+    .mi:last-child { border-bottom: 0; }
+    .mi b { font-weight: 500; }
+    .mi small { display: block; color: #9a7a61; font-size: .85rem; }
+    .mi span:last-child { font-weight: 700; color: var(--brown-2); white-space: nowrap; }
+    .cakes { background: var(--cream-2); }
+    .cakes .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .cake-art svg { width: 100%; height: auto; display: block; }
+    .cakes ul { padding: 0; list-style: none; margin: 18px 0 26px; display: grid; gap: 10px; }
+    .cakes li { display: flex; gap: 10px; align-items: baseline; }
+    .cakes li::before { content: "\2740"; color: var(--orange); }
+    form.order { background: #fff; padding: 26px; border-radius: 18px; margin-top: 10px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 4px; color: var(--brown); }
+    input, select, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid #e6d5b8; border-radius: 10px; background: var(--cream); margin-bottom: 12px; }
+    .visit .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: stretch; }
+    .map { border-radius: 20px; overflow: hidden; min-height: 300px; }
+    .map svg { width: 100%; height: 100%; display: block; }
+    .info { background: #fff; border-radius: 20px; padding: 32px; }
+    .info table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; }
+    .info td { padding: 6px 0; border-bottom: 1px dashed #eadbc2; }
+    .info td:last-child { text-align: right; font-weight: 700; }
+    footer { text-align: center; padding: 34px 0; color: var(--brown-2); font-size: .92rem; }
+    @media (max-width: 960px) {
+      nav a:not(.btn) { display: none; }
+      .hero .wrap, .cakes .wrap, .visit .wrap { grid-template-columns: 1fr; }
+      .specials { grid-template-columns: 1fr 1fr; }
+      .menu-wrap { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+      .plate { max-width: 480px; margin: 0 auto; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      header .wrap { height: 72px; }
+      .logo { font-size: 1.15rem; }
+      nav .btn { padding: 10px 16px; font-size: .9rem; }
+      .specials { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .sp { padding: 16px 10px; }
+      .g2 { grid-template-columns: 1fr; gap: 0; }
+      .sticker { width: 92px; height: 92px; font-size: 1.15rem; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e8833a"/><path d="M8 26a12 12 0 0 1 24 0z" fill="#fbf3e4"/><g stroke="#fbf3e4" stroke-width="2.2" stroke-linecap="round"><path d="M20 8v4M10 12l2.5 3M30 12l-2.5 3"/></g></svg>Sunrise Crumb</a>
+      <nav><a href="#menu">Menu</a><a href="#cakes">Custom cakes</a><a href="#visit">Visit</a><a class="btn" href="#" data-demo-link>Order ahead</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding-top: 30px">
+    <div class="wrap">
+      <div>
+        <span class="open-now"><i></i> Open today 6:30am to 3pm</span>
+        <h1>Baked before sunrise, gone by lunch.</h1>
+        <p>Naples' neighborhood bakery and café. Slow-fermented sourdough, flaky croissants and real-butter pastries, made from scratch every morning on Example Street.</p>
+        <div class="actions"><a class="btn orange" href="#" data-demo-link>Order for pickup</a><a class="btn" href="#menu">See today's menu</a></div>
+      </div>
+      <div class="plate" aria-hidden="true">
+        <svg viewBox="0 0 480 400">
+          <ellipse cx="240" cy="230" rx="220" ry="150" fill="#f4e6cc"/>
+          <ellipse cx="240" cy="230" rx="180" ry="118" fill="#fff"/>
+          <ellipse cx="240" cy="230" rx="150" ry="96" fill="#fdf8ef"/>
+          <g transform="translate(150 150)"><path d="M0 70c10-60 120-80 160-20 10 16 6 44-10 52-40 20-110 22-140 6C2 102-2 88 0 70z" fill="#c98a4b"/><path d="M20 62c30-26 80-30 120-10" stroke="#8a5428" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 46c10 10 14 26 10 44M80 38c8 12 10 30 6 48M120 46c4 12 4 26 0 40" stroke="#e2b07a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(110 220)"><path d="M0 40C0 10 40-4 70 4c30 8 40 26 34 40-6 16-40 22-70 18C10 58 0 52 0 40z" fill="#e0a052"/><path d="M14 30c20-10 50-12 76-2M10 44c26-6 56-6 84 2" stroke="#b7742f" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g transform="translate(270 238)"><circle cx="40" cy="30" r="34" fill="#7a4e33"/><circle cx="40" cy="30" r="27" fill="#f2c7d4"/><g fill="#e8833a"><rect x="30" y="16" width="6" height="3" rx="1.5" transform="rotate(30 33 17)"/><rect x="46" y="22" width="6" height="3" rx="1.5"/><rect x="34" y="38" width="6" height="3" rx="1.5" transform="rotate(-20 37 39)"/></g><g fill="#8aa17c"><rect x="52" y="34" width="6" height="3" rx="1.5"/><rect x="24" y="28" width="6" height="3" rx="1.5" transform="rotate(60 27 29)"/></g><circle cx="40" cy="30" r="8" fill="#fdf8ef"/></g>
+          <g transform="translate(360 70)"><path d="M10 20h60l-6 64H16z" fill="#fff" stroke="#4a2c1d" stroke-width="3"/><path d="M70 34c18 0 18 30 0 30" stroke="#4a2c1d" stroke-width="3" fill="none"/><path d="M16 24h48" stroke="#4a2c1d" stroke-width="3"/><g stroke="#c9b49a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M28 0c-6 6 6 10 0 16M44 0c-6 6 6 10 0 16"/></g></g>
+        </svg>
+        <div class="sticker">Fresh<br>since 2014</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="today">
+    <div class="wrap center">
+      <span class="hand">Today's favorites</span>
+      <h2>Straight from the oven</h2>
+      <div class="specials">
+        <div class="sp"><svg class="emoji" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 50c4-26 60-34 66-6 2 8-2 14-10 16-16 4-36 4-48 0-6-2-9-5-8-10z" fill="#c98a4b"/><path d="M22 36c4 6 6 14 4 22M40 32c4 8 4 16 2 26M56 36c2 6 2 14 0 20" stroke="#e2b07a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Country sourdough</h3><p>48-hour ferment</p><span class="pr">$9</span></div>
+        <div class="sp"><svg class="emoji" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 46C10 26 30 20 40 20s30 6 34 26c-10 10-58 10-68 0z" fill="#e0a052"/><path d="M20 30l6 18M40 22v26M60 30l-6 18" stroke="#b7742f" stroke-width="3" stroke-linecap="round"/></svg><h3>Butter croissant</h3><p>French butter, 27 layers</p><span class="pr">$4.25</span></div>
+        <div class="sp"><svg class="emoji" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40h52l-6 24H20z" fill="#e8833a"/><ellipse cx="40" cy="38" rx="28" ry="12" fill="#fff4dc"/><g fill="#d14d6c"><circle cx="32" cy="34" r="4"/><circle cx="44" cy="32" r="4"/><circle cx="50" cy="38" r="4"/><circle cx="36" cy="40" r="4"/></g></svg><h3>Key lime tart</h3><p>Local limes, graham crust</p><span class="pr">$5.50</span></div>
+        <div class="sp"><svg class="emoji" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 24h44l-4 40H22z" fill="#fff" stroke="#fbf3e4" stroke-width="2"/><rect x="18" y="20" width="44" height="8" rx="3" fill="#7a4e33"/><rect x="24" y="38" width="32" height="12" rx="2" fill="#e8833a"/></svg><h3>Iced oat latte</h3><p>Local roaster espresso</p><span class="pr">$5.75</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="center"><span class="hand">The menu</span><h2>Breads, pastries &amp; coffee</h2></div>
+      <div class="menu-wrap">
+        <div class="menu-col"><h3>Breads</h3>
+          <div class="mi"><span><b>Country sourdough</b><small>Our classic round loaf</small></span><span>$9</span></div>
+          <div class="mi"><span><b>Seeded rye</b><small>Sunflower, flax, caraway</small></span><span>$10</span></div>
+          <div class="mi"><span><b>Baguette</b><small>Baked three times daily</small></span><span>$4.50</span></div>
+          <div class="mi"><span><b>Brioche loaf</b><small>Great for French toast</small></span><span>$11</span></div>
+          <div class="mi"><span><b>Cuban bread</b><small>Saturdays only</small></span><span>$6</span></div>
+        </div>
+        <div class="menu-col"><h3>Pastries</h3>
+          <div class="mi"><span><b>Butter croissant</b></span><span>$4.25</span></div>
+          <div class="mi"><span><b>Almond croissant</b></span><span>$5.25</span></div>
+          <div class="mi"><span><b>Guava &amp; cheese pastelito</b></span><span>$4</span></div>
+          <div class="mi"><span><b>Morning bun</b><small>Orange zest &amp; cinnamon</small></span><span>$4.75</span></div>
+          <div class="mi"><span><b>Seasonal fruit danish</b></span><span>$5</span></div>
+          <div class="mi"><span><b>Chocolate chip cookie</b></span><span>$3.25</span></div>
+        </div>
+        <div class="menu-col"><h3>Coffee &amp; more</h3>
+          <div class="mi"><span><b>Drip coffee</b></span><span>$3</span></div>
+          <div class="mi"><span><b>Latte / cappuccino</b></span><span>$5</span></div>
+          <div class="mi"><span><b>Cafecito</b></span><span>$2.50</span></div>
+          <div class="mi"><span><b>Fresh orange juice</b></span><span>$5</span></div>
+          <div class="mi"><span><b>Avocado toast</b><small>On our sourdough</small></span><span>$11</span></div>
+          <div class="mi"><span><b>Egg &amp; cheese croissant</b></span><span>$9</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cakes" id="cakes">
+    <div class="wrap">
+      <div class="cake-art" aria-hidden="true">
+        <svg viewBox="0 0 420 380">
+          <ellipse cx="210" cy="340" rx="170" ry="22" fill="#e6d5b8"/>
+          <rect x="70" y="220" width="280" height="110" rx="10" fill="#fff"/><path d="M70 236c20 18 40 0 60 14s40 0 60 14 40 0 60 14 40 0 60 14 40 0 40 0V230H70z" fill="#f2c7d4"/>
+          <rect x="110" y="130" width="200" height="94" rx="10" fill="#fff"/><path d="M110 146c16 14 34 0 50 12s34 0 50 12 34 0 50 12 34 0 50 0V140H110z" fill="#f2c7d4"/>
+          <g fill="#8aa17c"><circle cx="100" cy="290" r="8"/><circle cx="320" cy="290" r="8"/><circle cx="210" cy="300" r="8"/></g>
+          <g fill="#e8833a"><circle cx="150" cy="200" r="6"/><circle cx="270" cy="200" r="6"/><circle cx="210" cy="196" r="6"/></g>
+          <g transform="translate(180 60)"><rect x="12" y="20" width="8" height="50" fill="#e8833a"/><rect x="40" y="20" width="8" height="50" fill="#8aa17c"/><path d="M16 4c-6 8 0 14 0 14s6-6 0-14zM44 4c-6 8 0 14 0 14s6-6 0-14z" fill="#f3c24f"/></g>
+        </svg>
+      </div>
+      <div>
+        <span class="hand">Celebrations</span>
+        <h2>Custom cakes, made to order</h2>
+        <p style="color:var(--brown-2)">Birthdays, weddings, showers and office parties. Tell us the date and the vibe, and we'll design something delicious.</p>
+        <ul><li>Round cakes from $45 (serves 8 to 10)</li><li>Tiered and wedding cakes by consultation</li><li>Cupcake dozens from $36</li><li>Gluten-free options available</li><li>Please order at least 72 hours ahead</li></ul>
+        <form class="order">
+          <div class="g2"><div><label for="c-n">Name</label><input id="c-n"></div><div><label for="c-d">Pickup date</label><input id="c-d" type="date"></div></div>
+          <div class="g2"><div><label for="c-s">Size</label><select id="c-s"><option>6" (6 to 8)</option><option>8" (10 to 12)</option><option>10" (16 to 20)</option><option>Tiered</option><option>Cupcakes</option></select></div><div><label for="c-f">Flavor</label><select id="c-f"><option>Vanilla bean</option><option>Chocolate</option><option>Key lime</option><option>Guava</option><option>Red velvet</option></select></div></div>
+          <label for="c-m">Design ideas</label><textarea id="c-m" rows="2" placeholder="Colors, message, theme…"></textarea>
+          <button class="btn orange" type="submit">Request a cake quote</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><rect width="600" height="360" fill="#efe4cf"/><g stroke="#fff" stroke-width="16"><path d="M0 120h600M0 260h600M150 0v360M420 0v360"/></g><g stroke="#fff" stroke-width="6"><path d="M0 50h600M0 190h600M0 320h600M60 0v360M290 0v360M520 0v360"/></g><rect x="170" y="140" width="100" height="100" fill="#cfe0c4"/><rect x="440" y="10" width="140" height="90" fill="#cfe0c4"/><circle cx="350" cy="190" r="34" fill="#e8833a" opacity=".2"/><path d="M350 150c-14 0-24 10-24 24 0 18 24 40 24 40s24-22 24-40c0-14-10-24-24-24z" fill="#e8833a"/><circle cx="350" cy="174" r="8" fill="#fff"/><text x="380" y="215" font-family="DM Sans, sans-serif" font-weight="700" font-size="16" fill="#4a2c1d">Sunrise Crumb</text></svg>
+      </div>
+      <div class="info">
+        <span class="hand">Come say hi</span>
+        <h2 style="font-size:2rem">Visit the bakery</h2>
+        <p>750 Example St, Naples, FL 34102<br>Free parking in the rear lot</p>
+        <table><tr><td>Tuesday to Friday</td><td>6:30 to 3</td></tr><tr><td>Saturday &amp; Sunday</td><td>7 to 2</td></tr><tr><td>Monday</td><td>Closed</td></tr></table>
+        <a class="btn" href="tel:2395550175">(239) 555-0175</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; Sunrise Crumb Bakery &amp; Caf&eacute; &middot; Made with butter in Naples, FL</footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/demo-bar.js" data-type="bakery"></script>
+</body>
+</html>

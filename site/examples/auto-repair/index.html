@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamiami Auto Care | Auto Repair in Naples, FL (Example Site)</title>
+  <meta name="description" content="Example website for a Naples auto repair shop: brakes, A/C, diagnostics, oil changes and more.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --black: #131518; --char: #1d2025; --steel: #2a2e35; --red: #e63b2e; --red-d: #c42d21; --light: #f3f4f6; --text: #e7e9ec; --muted: #9aa1ab; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Barlow, system-ui, sans-serif; color: #1f2329; background: #fff; line-height: 1.6; }
+    h1, h2, h3 { font-family: "Barlow Condensed", Impact, sans-serif; text-transform: uppercase; line-height: 1; margin: 0 0 .4em; letter-spacing: .01em; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header { background: var(--black); color: #fff; border-bottom: 3px solid var(--red); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 74px; gap: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .02em; }
+    .logo span { color: var(--red); }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: .9rem; letter-spacing: .06em; }
+    nav a:hover { color: #fff; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem; padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+    .btn:hover { background: var(--red-d); }
+    .btn.ghost { background: #fff; color: var(--black); }
+    .hero { background: var(--char); color: var(--text); position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 22px, rgba(255,255,255,.025) 22px 44px); }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 70px; padding-bottom: 70px; }
+    .tag { display: inline-block; background: var(--red); color: #fff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 4px 12px; margin-bottom: 18px; font-size: .95rem; }
+    .hero h1 { font-size: clamp(3rem, 7.4vw, 5.6rem); color: #fff; font-weight: 800; }
+    .hero h1 span { color: var(--red); display: block; }
+    .hero p { font-size: 1.15rem; color: #c2c7ce; max-width: 540px; }
+    .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+    .car svg { width: 100%; height: auto; display: block; }
+    .strip { background: var(--red); color: #fff; }
+    .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 24px; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: .05em; font-size: 1.15rem; }
+    .strip div { display: flex; align-items: center; gap: 10px; }
+    section { padding: 84px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .sec-head h2 { font-size: clamp(2.4rem, 4.8vw, 3.6rem); font-weight: 800; margin: 0; }
+    .sec-head h2 span { color: var(--red); }
+    .sec-head p { color: #5b626c; max-width: 460px; margin: 0; }
+    .svc-table { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+    .row { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid #e3e5e8; }
+    .row .ic { width: 52px; height: 52px; background: var(--light); display: grid; place-items: center; color: var(--red); }
+    .row h3 { font-size: 1.45rem; margin: 0 0 2px; color: var(--black); }
+    .row p { margin: 0; color: #5b626c; font-size: .95rem; }
+    .row .price { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--black); text-align: right; white-space: nowrap; }
+    .row .price small { display: block; font-family: Barlow, sans-serif; font-weight: 500; color: #8b919a; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+    .promise { background: var(--black); color: var(--text); }
+    .promise .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .shield { aspect-ratio: 1; max-width: 340px; margin: 0 auto; display: grid; place-items: center; position: relative; }
+    .shield svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .shield div { position: relative; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; color: #fff; line-height: .95; }
+    .shield b { display: block; font-size: 5.4rem; color: #fff; }
+    .shield small { font-size: 1.3rem; letter-spacing: .06em; color: #f4b0aa; }
+    .promise h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); color: #fff; }
+    .promise ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
+    .promise li { display: flex; gap: 12px; color: #c2c7ce; }
+    .promise li b { color: #fff; }
+    .promise li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 9px; background: var(--red); transform: rotate(45deg); }
+    .appt { background: var(--light); }
+    .appt .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: start; }
+    .hours { background: #fff; border-left: 4px solid var(--red); padding: 24px 26px; margin-top: 24px; }
+    .hours table { width: 100%; border-collapse: collapse; }
+    .hours td { padding: 7px 0; border-bottom: 1px dashed #dfe2e6; font-weight: 500; }
+    .hours td:last-child { text-align: right; font-weight: 700; }
+    .hours tr.today td { color: var(--red); }
+    form { background: #fff; padding: 32px; box-shadow: 0 20px 40px -24px rgba(0,0,0,.35); }
+    form h3 { font-size: 1.9rem; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    label { display: block; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #4a5059; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; font: inherit; padding: 11px 12px; border: 1.5px solid #d6d9de; margin-bottom: 14px; background: #fbfbfc; border-radius: 0; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); outline-offset: -1px; border-color: transparent; }
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rv { border: 1px solid #e3e5e8; padding: 26px; position: relative; }
+    .rv::before { content: "\201C"; position: absolute; top: -8px; right: 18px; font-family: Georgia, serif; font-size: 5rem; color: var(--red); opacity: .2; line-height: 1; }
+    .rv .st { color: var(--red); letter-spacing: 2px; }
+    .rv p { color: #3d434b; }
+    .rv b { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 1.05rem; }
+    footer { background: var(--black); color: var(--muted); padding: 40px 0; font-size: .93rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { color: #fff; }
+    @media (max-width: 980px) {
+      nav a:not(.btn) { display: none; }
+      .hero .wrap, .promise .wrap, .appt .wrap { grid-template-columns: 1fr; }
+      .svc-table, .reviews { grid-template-columns: 1fr; }
+      .strip .wrap { grid-template-columns: 1fr 1fr; }
+      .car { max-width: 520px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .logo { font-size: 1.3rem; }
+      header .btn { padding: 10px 14px; font-size: .95rem; }
+      .hero .wrap { padding-top: 44px; padding-bottom: 44px; }
+      .strip .wrap { padding: 14px 16px; font-size: 1rem; }
+      .g2, .g3 { grid-template-columns: 1fr; gap: 0; }
+      .row { grid-template-columns: 44px 1fr; }
+      .row .ic { width: 44px; height: 44px; }
+      .row .price { grid-column: 2; text-align: left; }
+      section { padding: 60px 0; }
+      form { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e63b2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.6-.6-.6-2.6z"/></svg>Tamiami <span>Auto Care</span></a>
+      <nav><a href="#services">Services</a><a href="#warranty">Warranty</a><a href="#reviews">Reviews</a><a class="btn" href="#appointment">Book service</a></nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="tag">Family-owned &middot; Naples, FL</span>
+        <h1>Straight answers. <span>Solid repairs.</span></h1>
+        <p>Brakes, A/C, check-engine lights and everything in between. We show you what's wrong, explain it in plain English, and fix only what you approve.</p>
+        <div class="actions"><a class="btn" href="#appointment">Request an appointment</a><a class="btn ghost" href="tel:2395550129">(239) 555-0129</a></div>
+      </div>
+      <div class="car" aria-hidden="true">
+        <svg viewBox="0 0 480 300">
+          <ellipse cx="240" cy="262" rx="210" ry="16" fill="#000" opacity=".35"/>
+          <path d="M40 210c0-26 10-40 40-46l60-12 50-46c14-12 30-18 50-18h90c20 0 34 6 46 18l44 46 34 8c18 4 26 18 26 34v22c0 10-6 16-16 16H56c-10 0-16-6-16-16z" fill="#e63b2e"/>
+          <path d="M196 116c10-8 20-12 34-12h56v52h-120z" fill="#aac3d6"/><path d="M298 104h46c14 0 24 4 32 12l34 40h-112z" fill="#aac3d6"/>
+          <path d="M40 214h400" stroke="#c42d21" stroke-width="4"/>
+          <rect x="400" y="176" width="34" height="12" rx="4" fill="#ffd36a"/><rect x="44" y="180" width="26" height="10" rx="4" fill="#ff8b80"/>
+          <circle cx="130" cy="236" r="38" fill="#131518"/><circle cx="130" cy="236" r="18" fill="#9aa1ab"/><circle cx="130" cy="236" r="6" fill="#131518"/>
+          <circle cx="360" cy="236" r="38" fill="#131518"/><circle cx="360" cy="236" r="18" fill="#9aa1ab"/><circle cx="360" cy="236" r="6" fill="#131518"/>
+          <g stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"><path d="M10 150h40M0 175h30M20 125h24"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div>&#9733; 4.8 on Google</div><div>ASE-certified techs</div><div>24 mo / 24k mi warranty</div><div>Free shuttle &amp; Wi-Fi</div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>Our <span>services</span></h2><p>All makes and models, foreign and domestic. Prices are starting points; we always quote before we work.</p></div>
+      <div class="svc-table">
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg></div><div><h3>Oil change</h3><p>Full synthetic, filter, fluid top-off, 21-point check.</p></div><div class="price"><small>From</small>$59</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><h3>Brakes</h3><p>Pads, rotors, calipers and brake fluid flush.</p></div><div class="price"><small>From</small>$169</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></div><div><h3>A/C repair</h3><p>Florida-grade A/C diagnosis, recharge and repair.</p></div><div class="price"><small>Diagnosis</small>$89</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2"/></svg></div><div><h3>Check engine light</h3><p>Computer diagnostics with a clear written explanation.</p></div><div class="price"><small>Flat</small>$99</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="7" width="12" height="13" rx="1"/><path d="M9 7V4h6v3M10 12h4"/></svg></div><div><h3>Batteries &amp; electrical</h3><p>Testing, replacement, alternators and starters.</p></div><div class="price"><small>Free</small>Testing</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><div><h3>Tires &amp; alignment</h3><p>New tires, rotation, balancing and 4-wheel alignment.</p></div><div class="price"><small>Alignment</small>$99</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 14h16l-2-6H6z"/><path d="M6 14v4M18 14v4"/></svg></div><div><h3>Suspension &amp; steering</h3><p>Shocks, struts, ball joints and tie rods.</p></div><div class="price"><small>Quote</small>Free</div></div>
+        <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h3>Scheduled maintenance</h3><p>Factory 30k, 60k and 90k-mile services, warranty-safe.</p></div><div class="price"><small>From</small>$249</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise" id="warranty">
+    <div class="wrap">
+      <div class="shield" aria-hidden="true">
+        <svg viewBox="0 0 200 220"><path d="M100 6 186 36v64c0 56-38 96-86 114C52 196 14 156 14 100V36z" fill="#1d2025" stroke="#e63b2e" stroke-width="6"/></svg>
+        <div><b>24/24</b><small>months / thousand miles</small></div>
+      </div>
+      <div>
+        <h2>The Tamiami promise</h2>
+        <p style="color:#c2c7ce">We'd rather earn a customer for life than make a quick sale.</p>
+        <ul>
+          <li><span><b>No work without your OK.</b> You get a written estimate and photos of worn parts first.</span></li>
+          <li><span><b>Nationwide warranty.</b> 24 months or 24,000 miles on parts and labor.</span></li>
+          <li><span><b>Old parts returned.</b> Ask and we'll hand them to you, every time.</span></li>
+          <li><span><b>Done when we say.</b> If we'll be late, you hear it from us first.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head"><h2>Drivers <span>trust us</span></h2><p>4.8 average from more than 300 Google reviews.</p></div>
+      <div class="reviews">
+        <div class="rv"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Dealer quoted me $1,400 for brakes. Tamiami showed me the rear pads still had life and did the fronts for under $400."</p><b>Mike D.</b></div>
+        <div class="rv"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"A/C went out in August. They had me back on the road the same afternoon and actually explained what failed."</p><b>Teresa L.</b></div>
+        <div class="rv"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Honest, quick and fair. They texted photos of everything before doing any work. My whole family goes here now."</p><b>Jamal W.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appt" id="appointment">
+    <div class="wrap">
+      <div>
+        <div class="sec-head" style="margin-bottom:10px"><h2>Book <span>service</span></h2></div>
+        <p style="color:#5b626c">Pick a day and tell us what's going on. We'll confirm by phone or text within one business hour.</p>
+        <div class="hours">
+          <table>
+            <tr><td>Monday to Friday</td><td>7:30am to 6pm</td></tr>
+            <tr><td>Saturday</td><td>8am to 2pm</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:20px; font-weight:600">3300 Example Trail N, Naples, FL 34103<br><a href="tel:2395550129" style="color:var(--red)">(239) 555-0129</a></p>
+      </div>
+      <form>
+        <h3>Request an appointment</h3>
+        <div class="g2"><div><label for="a-n">Name</label><input id="a-n"></div><div><label for="a-p">Phone</label><input id="a-p" type="tel"></div></div>
+        <div class="g3"><div><label for="a-y">Year</label><input id="a-y" placeholder="2018"></div><div><label for="a-m">Make</label><input id="a-m" placeholder="Toyota"></div><div><label for="a-mo">Model</label><input id="a-mo" placeholder="Camry"></div></div>
+        <div class="g2"><div><label for="a-s">Service</label><select id="a-s"><option>Oil change</option><option>Brakes</option><option>A/C</option><option>Check engine light</option><option>Other / not sure</option></select></div><div><label for="a-d">Preferred day</label><input id="a-d" type="date"></div></div>
+        <label for="a-x">Describe the problem</label><textarea id="a-x" rows="3" placeholder="Noises, warning lights, when it happens…"></textarea>
+        <button class="btn" type="submit">Send request</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap"><div><b style="color:#fff">Tamiami Auto Care</b> &middot; Independent auto repair in Naples, FL</div><div><a href="tel:2395550129">(239) 555-0129</a></div></div>
+  </footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/demo-bar.js" data-type="auto-repair"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palm &amp; Petal Salon | Hair Salon in Naples, FL (Example Site)</title>
+  <meta name="description" content="Example website for a Naples hair salon: cuts, color, balayage, blowouts and bridal styling.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --blush: #f6e9e4; --blush-2: #efdcd4; --plum: #3b2433; --plum-soft: #6e5263; --gold: #b8875a; --cream: #fffaf7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Jost, system-ui, sans-serif; font-weight: 400; color: var(--plum); background: var(--cream); line-height: 1.7; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; line-height: 1.05; margin: 0 0 .4em; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow { font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 92px; }
+    .logo { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; color: var(--plum); text-decoration: none; letter-spacing: .02em; }
+    .logo i { color: var(--gold); }
+    nav { display: flex; gap: 34px; align-items: center; }
+    nav a { color: var(--plum); text-decoration: none; font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; }
+    .book { border: 1px solid var(--plum); padding: 12px 24px; color: var(--plum); text-decoration: none; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; transition: .2s; display: inline-block; }
+    .book:hover, .book.solid { background: var(--plum); color: var(--cream); }
+    .book.solid:hover { background: #2a1824; }
+    .hero { background: var(--blush); padding: 150px 0 90px; position: relative; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
+    .hero h1 em { color: var(--gold); }
+    .hero p { font-size: 1.12rem; color: var(--plum-soft); max-width: 440px; font-weight: 300; }
+    .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+    .arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; overflow: hidden; position: relative; max-width: 420px; justify-self: center; width: 100%; box-shadow: 0 40px 60px -30px rgba(59,36,51,.45); }
+    .arch svg { width: 100%; height: 100%; display: block; }
+    .float-note { position: absolute; left: -10px; bottom: 60px; background: var(--cream); padding: 16px 20px; box-shadow: 0 20px 40px -20px rgba(59,36,51,.4); font-size: .9rem; }
+    .float-note b { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; display: block; line-height: 1; }
+    .hero-art { position: relative; }
+    section { padding: 100px 0; }
+    .intro { text-align: center; max-width: 760px; margin: 0 auto; }
+    .intro h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
+    .intro p { color: var(--plum-soft); font-weight: 300; font-size: 1.1rem; }
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 80px; margin-top: 56px; }
+    .menu h3 { font-size: 1.9rem; grid-column: 1 / -1; margin-top: 18px; border-bottom: 1px solid var(--blush-2); padding-bottom: 10px; }
+    .item { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; }
+    .item span:first-child { font-weight: 500; }
+    .item small { display: block; color: var(--plum-soft); font-weight: 300; font-size: .9rem; }
+    .item .dots { flex: 1; border-bottom: 1px dotted #c9b3ab; transform: translateY(-5px); }
+    .item .price { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; color: var(--gold); white-space: nowrap; }
+    .note { text-align: center; color: var(--plum-soft); font-size: .9rem; margin-top: 26px; font-style: italic; }
+    .team { background: var(--plum); color: var(--blush); }
+    .team h2 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.4rem); text-align: center; }
+    .team .eyebrow { display: block; text-align: center; }
+    .stylists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; text-align: center; }
+    .portrait { width: 190px; height: 230px; margin: 0 auto 22px; border-radius: 999px 999px 0 0; display: grid; place-items: center; font-family: "Cormorant Garamond", serif; font-size: 4rem; color: rgba(255,255,255,.85); }
+    .stylists h3 { color: #fff; font-size: 1.7rem; margin-bottom: 0; }
+    .stylists .role { color: var(--gold); font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; }
+    .stylists p { color: #d8c3cc; font-weight: 300; font-size: .97rem; max-width: 300px; margin: 12px auto 0; }
+    .quote { text-align: center; max-width: 820px; margin: 0 auto; }
+    .quote blockquote { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.3; margin: 0 0 20px; }
+    .quote cite { font-style: normal; font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+    .visit { background: var(--blush); }
+    .visit .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+    .visit h3 { font-size: 1.8rem; }
+    .visit table { border-collapse: collapse; width: 100%; font-weight: 300; }
+    .visit td { padding: 5px 0; border-bottom: 1px solid var(--blush-2); }
+    .visit td:last-child { text-align: right; }
+    .visit p { font-weight: 300; margin: 0 0 6px; }
+    .visit a { color: var(--plum); }
+    footer { text-align: center; padding: 40px 0; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-soft); }
+    @media (max-width: 900px) {
+      nav a:not(.book) { display: none; }
+      .hero { padding: 120px 0 70px; }
+      .hero .wrap, .menu, .visit .wrap { grid-template-columns: 1fr; }
+      .menu { gap: 4px; }
+      .stylists { grid-template-columns: 1fr; gap: 50px; }
+      .arch { max-width: 320px; }
+      .float-note { left: 0; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 18px; }
+      header .wrap { height: 76px; }
+      .logo { font-size: 1.35rem; }
+      .book { padding: 10px 14px; letter-spacing: .14em; }
+      section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#">Palm <i>&amp;</i> Petal</a>
+      <nav><a href="#services">Services</a><a href="#team">Stylists</a><a href="#visit">Visit</a><a class="book" href="#" data-demo-link>Book now</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Hair studio &middot; Fifth Avenue South, Naples</span>
+        <h1>Hair that feels like <em>you</em>, only better.</h1>
+        <p>Precision cuts, lived-in color and blowouts that last through the Florida humidity. A calm, unhurried studio where you leave feeling looked after.</p>
+        <div class="actions">
+          <a class="book solid" href="#" data-demo-link>Book an appointment</a>
+          <a class="book" href="#services">View menu</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch" aria-hidden="true">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b8a8"/><stop offset="1" stop-color="#8a5a6b"/></linearGradient></defs>
+            <rect width="400" height="500" fill="url(#g1)"/>
+            <circle cx="290" cy="130" r="90" fill="#f6e0d4" opacity=".55"/>
+            <g fill="#3b2433" opacity=".22">
+              <path d="M-20 520C40 380 120 300 230 250c-90 70-150 160-190 270z"/>
+              <path d="M40 330c-40-10-70-40-80-80 40 0 70 20 80 80zM80 290c-30-30-40-70-30-110 30 20 40 60 30 110zM130 262c-10-40 0-80 30-110 10 40 0 80-30 110zM180 245c10-40 40-70 80-80-10 40-40 70-80 80z"/>
+            </g>
+            <g fill="none" stroke="#fff7f2" stroke-width="5" stroke-linecap="round" opacity=".95" transform="translate(205 300) rotate(-28)">
+              <circle cx="-34" cy="70" r="24"/><circle cx="34" cy="70" r="24"/>
+              <path d="M-20 50 48-120M20 50-48-120"/>
+              <circle cx="0" cy="0" r="6" fill="#b8875a" stroke="none"/>
+            </g>
+            <g fill="#b8875a"><circle cx="70" cy="90" r="3"/><circle cx="340" cy="420" r="3"/><circle cx="320" cy="60" r="2"/></g>
+            <g stroke="#fff" stroke-width="1.5" fill="none" opacity=".45"><path d="M30 60q40 20 30 60M350 400q-30-10-40 30"/></g>
+          </svg>
+        </div>
+        <div class="float-note"><b>4.9 &#9733;</b>from 380+ happy guests</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow">The menu</span>
+        <h2>Services &amp; pricing</h2>
+        <p>Every visit starts with a consultation. Prices vary by length, thickness and stylist level, and we'll always confirm before we begin.</p>
+      </div>
+      <div class="menu">
+        <h3>Cut &amp; style</h3>
+        <div class="item"><span>Women's cut &amp; style<small>Wash, cut, blow-dry finish</small></span><span class="dots"></span><span class="price">$65+</span></div>
+        <div class="item"><span>Men's cut<small>Clipper or scissor, hot towel</small></span><span class="dots"></span><span class="price">$40+</span></div>
+        <div class="item"><span>Signature blowout<small>Humidity-proof, lasts 3 to 5 days</small></span><span class="dots"></span><span class="price">$45</span></div>
+        <div class="item"><span>Children's cut<small>Ages 12 and under</small></span><span class="dots"></span><span class="price">$30</span></div>
+        <h3>Color</h3>
+        <div class="item"><span>Single-process color<small>Root touch-up or all-over</small></span><span class="dots"></span><span class="price">$95+</span></div>
+        <div class="item"><span>Partial highlights<small>Face-framing and crown</small></span><span class="dots"></span><span class="price">$130+</span></div>
+        <div class="item"><span>Balayage<small>Hand-painted, soft grow-out</small></span><span class="dots"></span><span class="price">$180+</span></div>
+        <div class="item"><span>Gloss &amp; tone<small>Shine and color refresh</small></span><span class="dots"></span><span class="price">$50</span></div>
+        <h3>Treatments &amp; events</h3>
+        <div class="item"><span>Keratin smoothing<small>Frizz control for up to 4 months</small></span><span class="dots"></span><span class="price">$250+</span></div>
+        <div class="item"><span>Bond repair treatment<small>Add to any service</small></span><span class="dots"></span><span class="price">$35</span></div>
+        <div class="item"><span>Bridal &amp; event styling<small>Trial included, on-site available</small></span><span class="dots"></span><span class="price">$150+</span></div>
+        <div class="item"><span>Updo<small>Special occasions</small></span><span class="dots"></span><span class="price">$85+</span></div>
+      </div>
+      <p class="note">New guests receive a complimentary bond-repair treatment with any color service.</p>
+    </div>
+  </section>
+
+  <section class="team" id="team">
+    <div class="wrap">
+      <span class="eyebrow">Meet the stylists</span>
+      <h2>Talented hands, honest advice</h2>
+      <div class="stylists">
+        <div><div class="portrait" style="background:linear-gradient(160deg,#c48b7b,#6e3f52)">M</div><span class="role">Owner &middot; Color specialist</span><h3>Mariela</h3><p>Fifteen years behind the chair and obsessed with soft, low-maintenance blondes.</p></div>
+        <div><div class="portrait" style="background:linear-gradient(160deg,#b8875a,#5c3a2e)">J</div><span class="role">Senior stylist</span><h3>Jordan</h3><p>Precision cutter who loves curly and textured hair, and short, confident shapes.</p></div>
+        <div><div class="portrait" style="background:linear-gradient(160deg,#9d7a92,#3b2433)">A</div><span class="role">Stylist &middot; Bridal</span><h3>Ava</h3><p>Brides, proms and every big day in between. Calm hands and a great playlist.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap quote">
+      <span class="eyebrow">Kind words</span>
+      <blockquote>"I've tried half the salons in Naples. Mariela is the first person who actually listened, and my color has never looked this natural."</blockquote>
+      <cite>Rachel T. &middot; Google review</cite>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div><span class="eyebrow">Find us</span><h3>Visit the studio</h3><p>480 Example Ave S, Suite 2</p><p>Naples, FL 34102</p><p style="margin-top:14px">Free parking behind the building.</p></div>
+      <div><span class="eyebrow">Hours</span><h3>When we're open</h3>
+        <table><tr><td>Tuesday to Friday</td><td>9 to 7</td></tr><tr><td>Saturday</td><td>8 to 4</td></tr><tr><td>Sunday &amp; Monday</td><td>Closed</td></tr></table></div>
+      <div><span class="eyebrow">Say hello</span><h3>Book or ask</h3><p><a href="tel:2395550187">(239) 555-0187</a></p><p>hello@palmandpetal.example</p><p style="margin-top:20px"><a class="book solid" href="#" data-demo-link>Book online</a></p></div>
+    </div>
+  </section>
+
+  <footer>&copy; Palm &amp; Petal Salon &middot; Naples, Florida</footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/demo-bar.js" data-type="salon"></script>
+</body>
+</html>
