@@ -19,9 +19,8 @@ No build step: plain HTML, CSS and a little JavaScript. Open `index.html` or run
 
 ## Placeholders to replace
 
-The name, domain and email haven't been chosen yet. Placeholders:
+The business name is **Storefront Studio**. The domain and email haven't been chosen yet. Placeholders:
 
-- Brand: `YourBrand Web Studio`
 - Domain: `yourbrand.com`
 - Email: `hello@yourbrand.com`
 - Phone: `(239) 555-0100` (555 numbers are fictional)

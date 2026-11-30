@@ -7,8 +7,8 @@
  * here AND search-and-replace the placeholders in the HTML for best SEO.
  */
 window.SITE_CONFIG = {
-  brand: "YourBrand Web Studio",          // PLACEHOLDER business name
-  domain: "yourbrand.com",                // PLACEHOLDER domain
+  brand: "Storefront Studio",            // business name (chosen 2026-11-30)
+  domain: "yourbrand.com",                // PLACEHOLDER domain (likely storefrontstudionaples.com, not registered yet)
   email: "hello@yourbrand.com",           // PLACEHOLDER contact email
   phone: "(239) 555-0100",                // PLACEHOLDER phone (555 = fictional)
   city: "Naples, FL",
