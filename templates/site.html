@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ lead.name }}{% if lead.category %} | {{ lead.category }}{% endif %}</title>
+<meta name="description" content="{{ copy.seo_description }}">
+{% if preview %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<style>
+:root{--accent:{{ copy.accent_color }}}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--accent);color:#fff;padding:72px 0}
+header h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 10px}header p{font-size:1.25rem;opacity:.92;margin:0 0 24px}
+.btn{display:inline-block;background:#fff;color:var(--accent);padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+section{padding:56px 0}section h2{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{border:1px solid #e3e6eb;border-radius:10px;padding:18px;font-weight:600}
+.info{background:#f6f7f9}.info p{margin:.3em 0}
+footer{padding:24px 0;color:#8a93a3;font-size:.85rem}
+{% if preview %}
+.wm{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;
+font-size:9vw;font-weight:900;color:rgba(0,0,0,.07);transform:rotate(-24deg);z-index:9}
+.pbar{position:sticky;top:0;background:#111;color:#fff;text-align:center;padding:10px;font-size:.9rem;z-index:10}
+{% endif %}
+</style></head><body>
+{% if preview %}<div class="pbar">Preview for {{ lead.name }}. Goes live and is handed over to you once the invoice is paid.</div><div class="wm">PREVIEW</div>{% endif %}
+<header><div class="wrap"><h1>{{ copy.headline }}</h1><p>{{ copy.tagline }}</p>
+{% if lead.phone %}<a class="btn" href="tel:{{ lead.phone|replace(' ','')|replace('(','')|replace(')','')|replace('-','') }}">{{ copy.cta }}</a>{% endif %}</div></header>
+<section><div class="wrap"><h2>About us</h2><p>{{ copy.about }}</p></div></section>
+<section><div class="wrap"><h2>What we do</h2><div class="grid">{% for s in copy.services %}<div class="card">{{ s }}</div>{% endfor %}</div></div></section>
+{% if lead.rating %}<section><div class="wrap"><h2>Rated {{ lead.rating }} ★ on Google</h2><p>{{ lead.review_count }} customer reviews.{% if lead.maps_url %} <a href="{{ lead.maps_url }}">Read them on Google</a>.{% endif %}</p></div></section>{% endif %}
+<section class="info"><div class="wrap"><h2>Visit or call</h2>
+{% if lead.address %}<p>{{ lead.address }}</p>{% endif %}{% if lead.phone %}<p><a href="tel:{{ lead.phone }}">{{ lead.phone }}</a></p>{% endif %}
+{% if hours %}<p>Hours: {{ hours }}</p>{% endif %}
+{% if lead.maps_url %}<p><a href="{{ lead.maps_url }}">Get directions</a></p>{% endif %}</div></section>
+<footer><div class="wrap">© {{ year }} {{ lead.name }}</div></footer>
+</body></html>
