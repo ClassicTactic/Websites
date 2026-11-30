@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS suppression (
 );
 CREATE TABLE IF NOT EXISTS invoices (
   id INTEGER PRIMARY KEY, lead_id INTEGER REFERENCES leads(id),
+  kind TEXT DEFAULT 'build',            -- build | branding
   stripe_invoice_id TEXT UNIQUE, stripe_customer_id TEXT, amount_cents INTEGER, currency TEXT,
   status TEXT,                          -- pending_approval | sent | paid | void
   hosted_url TEXT, created_at TEXT, paid_at TEXT
@@ -77,7 +78,7 @@ class DB:
 
     def _migrate(self) -> None:
         for table, col, decl in [("leads", "hosting_choice", "TEXT DEFAULT 'undecided'"), ("leads", "released_at", "TEXT"),
-                                 ("invoices", "stripe_customer_id", "TEXT")]:
+                                 ("invoices", "stripe_customer_id", "TEXT"), ("invoices", "kind", "TEXT DEFAULT 'build'")]:
             cols = {r[1] for r in self.conn.execute(f"PRAGMA table_info({table})")}
             if col not in cols:
                 self.conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
@@ -176,7 +177,8 @@ class DB:
         return cur.lastrowid
 
     def invoice_for_lead(self, lead_id: int) -> sqlite3.Row | None:
-        return self.conn.execute("SELECT * FROM invoices WHERE lead_id=? ORDER BY id DESC", (lead_id,)).fetchone()
+        return self.conn.execute("SELECT * FROM invoices WHERE lead_id=? AND kind='build' ORDER BY id DESC",
+                                 (lead_id,)).fetchone()
 
     def invoice_by_stripe_id(self, sid: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM invoices WHERE stripe_invoice_id=?", (sid,)).fetchone()

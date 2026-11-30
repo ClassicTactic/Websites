@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from . import ai
 from .config import ROOT, Config
 from .db import DB
-from .terms import money
+from .terms import branding_enabled, branding_offer, money
 
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
 
@@ -41,7 +41,8 @@ def build_deck(cfg: Config, db: DB, lead_id: int) -> Path:
         lead=lead, biz=cfg["business"], copy=_copy(cfg, db, lead_id),
         slug=slugify(lead["name"]), price=price_str(cfg),
         hosting_price=money(cfg, cfg["pricing"]["hosting_monthly_cents"]),
-        terms_url=cfg["business"]["public_base_url"].rstrip("/") + "/terms")
+        terms_url=cfg["business"]["public_base_url"].rstrip("/") + "/terms",
+        branding_offer=branding_offer(cfg).split(": ", 1)[1] if branding_enabled(cfg) else None)
     out = cfg.data_dir / "decks" / f"{lead['token']}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)

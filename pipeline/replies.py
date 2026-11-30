@@ -53,6 +53,8 @@ def handle(cfg: Config, db: DB, lead_id: int, c: ai.ReplyClassification) -> str:
     if c.intent == "out_of_office":
         return "ignored (auto-reply)"
     if lead["stage"] in ACTIVE:
+        if c.wants_branding and terms.branding_enabled(cfg):
+            billing.create_branding_invoice(cfg, db, lead_id)
         # Already a customer: never rebuild or re-invoice from a reply. Draft an answer for Dani.
         db.add_message(lead_id=lead_id, direction="out", kind="reply", subject=f"Re: your website, {lead['name']}",
                        body=c.suggested_reply + f"\n\n{cfg['business']['sender_name']}", to_addr=lead["email"],
@@ -62,6 +64,8 @@ def handle(cfg: Config, db: DB, lead_id: int, c: ai.ReplyClassification) -> str:
         db.set_stage(lead_id, "interested")
         build_site(cfg, db, lead_id)
         inv_id = billing.create_invoice(cfg, db, lead_id)
+        if c.wants_branding and terms.branding_enabled(cfg):
+            billing.create_branding_invoice(cfg, db, lead_id)
         L = links(cfg, lead["token"])
         opts = terms.options(cfg)
         body = (f"{'Hi ' + c.owner_name if c.owner_name else 'Hi'},\n\nGreat to hear from you! Here's a private preview "
@@ -70,7 +74,13 @@ def handle(cfg: Config, db: DB, lead_id: int, c: ai.ReplyClassification) -> str:
                 f"from Stripe. As soon as it's paid, the site goes live.\n\n"
                 f"Once it's live, you pick how it's run. Just reply with 1 or 2:\n"
                 f"1. {opts['host']}\n2. {opts['transfer']}\n\n"
-                f"Full terms, including how hosting fee changes work: {L['terms']}\n\n{cfg['business']['sender_name']}")
+                + (f"No logo or branding yet? {terms.branding_offer(cfg)} Just say so and I'll send the details. "
+                   f"Brand ownership works a bit differently from the website, so please read that part of the terms.\n\n"
+                   if terms.branding_enabled(cfg) and not c.wants_branding else "")
+                + (f"You mentioned branding, so I'll also send a separate invoice for the branding package "
+                   f"({terms.money(cfg, cfg['branding']['package_fee_cents'])}). Please read the brand ownership "
+                   f"section of the terms first.\n\n" if terms.branding_enabled(cfg) and c.wants_branding else "")
+                + f"Full terms, including how hosting fee changes and brand ownership work: {L['terms']}\n\n{cfg['business']['sender_name']}")
         db.add_message(lead_id=lead_id, direction="out", kind="reply", subject=f"Your website preview, {lead['name']}",
                        body=body, to_addr=lead["email"],
                        status="pending_approval" if cfg.approval("outbound_email") else "approved")

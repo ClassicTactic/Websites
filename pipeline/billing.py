@@ -24,9 +24,29 @@ def create_invoice(cfg: Config, db: DB, lead_id: int) -> int:
     return inv_id
 
 
+def create_branding_invoice(cfg: Config, db: DB, lead_id: int) -> int:
+    row = db.conn.execute("SELECT * FROM invoices WHERE lead_id=? AND kind='branding' AND status!='void'",
+                          (lead_id,)).fetchone()
+    if row:
+        return row["id"]
+    inv_id = db.add_invoice(lead_id=lead_id, kind="branding", amount_cents=cfg["branding"]["package_fee_cents"],
+                            currency=cfg["pricing"]["currency"], status="pending_approval")
+    db.log(lead_id, "branding_requested", {"invoice": inv_id})
+    if not cfg.approval("invoice"):
+        send_invoice(cfg, db, inv_id)
+    return inv_id
+
+
+LINE = {"build": ("Website design and build for {name}", "Website design and build (one-time)"),
+        "branding": ("Branding package for {name}", "Logo and brand graphics (one-time). Brand Assets are licensed "
+                                                    "per the brand ownership terms below.")}
+
+
 def send_invoice(cfg: Config, db: DB, inv_id: int) -> str:
     inv = db.conn.execute("SELECT * FROM invoices WHERE id=?", (inv_id,)).fetchone()
     lead = db.lead(inv["lead_id"])
+    kind = inv["kind"] or "build"
+    desc, item = LINE[kind]
     base = cfg["business"]["public_base_url"].rstrip("/")
     if cfg.dry_run:
         sid, cust_id = f"in_dry_{inv_id}", f"cus_dry_{lead['id']}"
@@ -34,19 +54,22 @@ def send_invoice(cfg: Config, db: DB, inv_id: int) -> str:
     else:
         stripe = _stripe(cfg)
         meta = {"lead_id": str(lead["id"]), "lead_token": lead["token"]}
-        cust = stripe.Customer.create(name=lead["name"], email=lead["email"], metadata=meta)
-        cust_id = cust.id
+        prior = db.conn.execute("SELECT stripe_customer_id FROM invoices WHERE lead_id=? AND stripe_customer_id "
+                                "IS NOT NULL LIMIT 1", (lead["id"],)).fetchone()
+        cust_id = prior["stripe_customer_id"] if prior else \
+            stripe.Customer.create(name=lead["name"], email=lead["email"], metadata=meta).id
         si = stripe.Invoice.create(customer=cust_id, collection_method="send_invoice",
                                    days_until_due=cfg["pricing"]["invoice_days_until_due"], metadata=meta,
-                                   description=f"Website design and build for {lead['name']}",
+                                   description=desc.format(name=lead["name"]),
                                    footer=terms.invoice_footer(cfg, f"{base}/terms"))
         stripe.InvoiceItem.create(customer=cust_id, invoice=si.id, amount=inv["amount_cents"],
-                                  currency=inv["currency"], description="Website design and build (one-time)")
+                                  currency=inv["currency"], description=item)
         si = stripe.Invoice.finalize_invoice(si.id)
         stripe.Invoice.send_invoice(si.id)  # Stripe emails the owner a hosted payment page
         sid, url = si.id, si.hosted_invoice_url
     db.update_invoice(inv_id, stripe_invoice_id=sid, stripe_customer_id=cust_id, hosted_url=url, status="sent")
-    db.set_stage(lead["id"], "invoiced")
+    if kind == "build":
+        db.set_stage(lead["id"], "invoiced")
     return url
 
 
@@ -87,6 +110,9 @@ def mark_paid(cfg: Config, db: DB, stripe_invoice_id: str) -> int | None:
     if not inv or inv["status"] == "paid":
         return None  # unknown (e.g. a monthly hosting invoice) or already handled
     db.update_invoice(inv["id"], status="paid", paid_at=now())
+    if (inv["kind"] or "build") == "branding":
+        db.log(inv["lead_id"], "branding_paid", {"invoice": inv["id"]})
+        return inv["lead_id"]  # branding is delivered by hand; it never triggers a site release
     db.set_stage(inv["lead_id"], "paid")
     from .delivery import on_paid
     on_paid(cfg, db, inv["lead_id"])

@@ -156,3 +156,30 @@ def test_transfer_release_and_grace(env, monkeypatch):
     assert app.get(f"/s/{lead['token']}/").status_code == 200
     db.conn.execute("UPDATE leads SET released_at='2000-01-01T00:00:00+00:00' WHERE id=?", (lead["id"],)); db.conn.commit()
     assert app.get(f"/s/{lead['token']}/").status_code == 410
+
+
+def test_branding_terms_and_invoice(env):
+    cfg, db = env
+    t = "\n".join(__import__("pipeline.terms", fromlist=["x"]).terms_list(cfg))
+    assert "Brand Assets" in t and "you pay us 2% of the net profit above that amount" in t and "$100,000" in t and "$2,000" in t
+    leads.find_leads(cfg, db)
+    lead = db.leads("found")[0]
+    outreach.compose_pitch(cfg, db, lead["id"])
+    assert "No logo yet?" in (cfg.data_dir / "decks" / f"{lead['token']}.html").read_text()
+    inbox(cfg, "b", **{"from": lead["email"], "subject": "Re", "body": "Interested! We don't have a logo either."})
+    replies.process_replies(cfg, db)
+    rows = db.conn.execute("SELECT kind, status FROM invoices WHERE lead_id=? ORDER BY id", (lead["id"],)).fetchall()
+    assert [tuple(r) for r in rows] == [("build", "pending_approval"), ("branding", "pending_approval")]
+    # Paying the branding invoice must not release the site.
+    bid = db.conn.execute("SELECT id FROM invoices WHERE kind='branding'").fetchone()["id"]
+    billing.send_invoice(cfg, db, bid)
+    billing.mark_paid(cfg, db, f"in_dry_{bid}")
+    assert db.lead(lead["id"])["stage"] == "site_built"
+
+
+def test_license_buyout_model(env):
+    cfg, _ = env
+    cfg.raw["branding"]["ownership_model"] = "license_buyout"
+    from pipeline.terms import terms_text
+    t = terms_text(cfg)
+    assert "royalty" not in t.lower() and "buy full ownership" in t

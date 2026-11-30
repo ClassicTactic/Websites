@@ -44,6 +44,19 @@ outreach:
   max_followups: 1
   followup_after_days: 5
 
+branding:                             # optional add-on for businesses with no logo/brand
+  enabled: true
+  package_fee_cents: 25000            # $250 logo + brand graphics (PLACEHOLDER)
+  # Who owns the brand work we create. Have a lawyer review before using either with real customers.
+  #   "royalty":        we keep ownership; they get an exclusive license + pay a % of annual net profit
+  #                     above the threshold; they can buy full ownership anytime for buyout_cents
+  #   "license_buyout": simpler: they get an exclusive license with the fee and can buy full ownership
+  #                     anytime for buyout_cents; no revenue share
+  ownership_model: "royalty"
+  royalty_percent: 2                  # PLACEHOLDER
+  royalty_profit_threshold_cents: 10000000   # $100,000 annual net profit (PLACEHOLDER)
+  buyout_cents: 200000                # $2,000 to buy full ownership of the brand assets (PLACEHOLDER)
+
 approvals:                            # human-in-the-loop gates. Default ON.
   outbound_email: true                # every outgoing email waits for approval
   invoice: true                       # invoices wait for approval before they're sent

@@ -33,8 +33,42 @@ def terms_list(cfg: Config) -> list[str]:
         "If you choose the free transfer, or later leave our hosting, any problems, fixes or improvements you want "
         "afterwards are new work, quoted and agreed separately.",
         f"After a free transfer we keep the site online for {p['transfer_grace_days']} days so you have time to move it.",
-        "You own your site's content and files once the build fee is paid.",
+        "You own your site's content and files once the build fee is paid, except any Brand Assets described below.",
+    ] + branding_terms(cfg)
+
+
+def branding_enabled(cfg: Config) -> bool:
+    return bool(cfg.raw.get("branding", {}).get("enabled"))
+
+
+def branding_offer(cfg: Config) -> str:
+    b = cfg["branding"]
+    return (f"Branding package, {money(cfg, b['package_fee_cents'])}: if you don't have a logo or brand yet, "
+            "we'll design one plus matching graphics for your site and social pages.")
+
+
+def branding_terms(cfg: Config) -> list[str]:
+    if not branding_enabled(cfg):
+        return []
+    b = cfg["branding"]
+    out = [
+        "Optional branding package: " + branding_offer(cfg).split(": ", 1)[1]
+        + f" One-time fee of {money(cfg, b['package_fee_cents'])}, invoiced separately.",
+        "Brand ownership: we keep ownership of the logo, brand graphics and other brand designs we create for you "
+        "(the \"Brand Assets\"). You get an exclusive license to use them for your business for as long as you "
+        "operate it, and we won't license them to anyone else.",
     ]
+    if b.get("ownership_model") == "royalty":
+        out.append(
+            f"Brand royalty: in return for that license, in any calendar year your business's net profit is more than "
+            f"{money(cfg, b['royalty_profit_threshold_cents'])}, you pay us {b['royalty_percent']}% of the net profit "
+            f"above that amount. You'll send a simple annual statement of net profit within 90 days of year end, and "
+            f"we may ask to see the supporting records once a year.")
+    out.append(
+        f"Buyout: you can buy full ownership of the Brand Assets at any time for "
+        f"{money(cfg, b['buyout_cents'])}"
+        + (", which also ends any royalty going forward." if b.get("ownership_model") == "royalty" else "."))
+    return out
 
 
 def terms_text(cfg: Config) -> str:

@@ -31,6 +31,7 @@ def main(argv=None):
     p = sub.add_parser("set-hosting", help="record the owner's hosting choice"); p.add_argument("lead_id", type=int)
     p.add_argument("choice", choices=["host", "transfer", "undecided"])
     sub.add_parser("terms", help="print the service terms")
+    p = sub.add_parser("branding-invoice", help="create a branding package invoice for a lead"); p.add_argument("lead_id", type=int)
     sub.add_parser("run", help="one full cycle: find, pitch, send, replies, followups")
     sub.add_parser("status")
     sub.add_parser("check-live", help="list what's missing before turning dry_run off")
@@ -57,7 +58,7 @@ def main(argv=None):
         out({"drafted": outreach.compose_followups(cfg, db)})
     elif a.cmd == "pending":
         out({"emails": [dict(id=m["id"], kind=m["kind"], to=m["to_addr"], subject=m["subject"]) for m in db.messages("pending_approval")],
-             "invoices": [dict(r) for r in db.conn.execute("SELECT id, lead_id, amount_cents FROM invoices WHERE status='pending_approval'")],
+             "invoices": [dict(r) for r in db.conn.execute("SELECT id, lead_id, kind, amount_cents FROM invoices WHERE status='pending_approval'")],
              "releases": [dict(id=l["id"], name=l["name"], hosting=l["hosting_choice"]) for l in db.leads("paid")]})
     elif a.cmd == "approve":
         out({"updated": outreach.approve(db, a.ids or None, reject=a.reject)})
@@ -75,6 +76,8 @@ def main(argv=None):
         out({"live": delivery.release(cfg, db, a.lead_id, hosting=a.hosting)})
     elif a.cmd == "set-hosting":
         db.set_hosting(a.lead_id, a.choice); out({"lead": a.lead_id, "hosting": a.choice})
+    elif a.cmd == "branding-invoice":
+        out({"invoice": billing.create_branding_invoice(cfg, db, a.lead_id)})
     elif a.cmd == "terms":
         print(terms.terms_text(cfg))
     elif a.cmd == "run":

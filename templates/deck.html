@@ -47,6 +47,7 @@ p,li{font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.6;color:var(--muted);max-w
 <div class="grid">
 <div class="card"><b>We host it: {{ hosting_price }}/month</b>Online, secure and backed up. Fixes and small updates included. Cancel anytime.</div>
 <div class="card"><b>You take it: free transfer</b>All the files are yours to host anywhere. No maintenance or updates included after transfer.</div></div>
+{% if branding_offer %}<p><b>No logo yet?</b> {{ branding_offer }} Optional, priced separately.</p>{% endif %}
 <ol><li>Reply to the email and tell me a bit about your business.</li><li>I send you a private preview within a few days.</li><li>You pay the invoice and the site goes live, handed over to you.</li></ol>
 <p class="foot">Full terms: {{ terms_url }}</p></section>
 

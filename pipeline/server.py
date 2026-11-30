@@ -22,7 +22,7 @@ button{padding:6px 12px;margin-right:6px}</style>
 {% for m in msgs %}<div class=m><b>#{{ m.id }} {{ m.kind }}</b> to {{ m.to_addr }}<br><b>{{ m.subject }}</b><pre>{{ m.body }}</pre>
 <form method=post action="/admin/msg/{{ m.id }}?key={{ key }}"><button name=a value=approve>Approve</button><button name=a value=reject>Reject</button></form></div>{% endfor %}
 <h2>Invoices ({{ invs|length }})</h2>
-{% for i in invs %}<div class=m>#{{ i.id }} {{ i.name }}: {{ "%.2f"|format(i.amount_cents/100) }} {{ i.currency|upper }}
+{% for i in invs %}<div class=m>#{{ i.id }} {{ i.kind }} · {{ i.name }}: {{ "%.2f"|format(i.amount_cents/100) }} {{ i.currency|upper }}
 <form method=post action="/admin/invoice/{{ i.id }}?key={{ key }}"><button>Send invoice</button></form></div>{% endfor %}
 <h2>Paid, waiting for release ({{ rel|length }})</h2>
 {% for l in rel %}<div class=m>{{ l.name }} <a href="/preview/{{ l.token }}">preview</a> · owner's choice: <b>{{ l.hosting_choice }}</b>
