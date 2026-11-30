@@ -160,6 +160,7 @@ def test_transfer_release_and_grace(env, monkeypatch):
 
 def test_branding_terms_and_invoice(env):
     cfg, db = env
+    cfg.raw["branding"]["ownership_model"] = "royalty"
     t = "\n".join(__import__("pipeline.terms", fromlist=["x"]).terms_list(cfg))
     assert "Brand Assets" in t and "you pay us 2% of the net profit above that amount" in t and "$100,000" in t and "$2,000" in t
     leads.find_leads(cfg, db)
@@ -179,7 +180,7 @@ def test_branding_terms_and_invoice(env):
 
 def test_license_buyout_model(env):
     cfg, _ = env
-    cfg.raw["branding"]["ownership_model"] = "license_buyout"
+    assert cfg["branding"]["ownership_model"] == "license_buyout"   # the default
     from pipeline.terms import terms_text
     t = terms_text(cfg)
     assert "royalty" not in t.lower() and "buy full ownership" in t

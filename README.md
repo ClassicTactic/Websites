@@ -12,8 +12,8 @@ the preview email, the Stripe invoice footer and at `/terms`.
 
 **Branding add-on** (`branding` in config): businesses with no logo can buy a branding package ($250, placeholder).
 We keep ownership of the brand work and license it to them exclusively. Under `ownership_model: royalty` they also pay
-a share of annual net profit above a threshold (2% above $100k, placeholders), and they can buy full ownership anytime
-($2,000, placeholder). `ownership_model: license_buyout` drops the royalty. **Have a lawyer review this before using it.**
+they can buy full ownership anytime ($2,000, placeholder). This `license_buyout` model is the default.
+`ownership_model: royalty` would add a share of annual net profit above a threshold (2% above $100k), but it's off. **Have a lawyer review this before using it.**
 
 Everything runs in **dry-run mode** out of the box (sample businesses, no real email, no real invoices),
 and every outbound email, invoice and release waits for your approval until you turn those gates off.
@@ -102,7 +102,5 @@ pytest -q
   Next: auto-deploy to Netlify or Cloudflare Pages and connect the owner's domain.
 - **Hosting price**: `pricing.hosting_monthly_cents` is a $25 placeholder until it's decided.
 - **Sending address**: `business.sender_email` is a placeholder until the dedicated inbox exists.
-- **Branding royalty**: a profit-based royalty is legally significant, depends on the owner reporting profit honestly,
-  and may scare off small owners. `license_buyout` is the simpler fallback.
 - **Terms review**: the terms are plain-language and reasonable, but worth a quick look by a lawyer before scaling up.
 - **Revisions**: owner change requests are captured from replies; a "rebuild preview" command would close the loop.

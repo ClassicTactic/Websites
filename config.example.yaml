@@ -52,7 +52,7 @@ branding:                             # optional add-on for businesses with no l
   #                     above the threshold; they can buy full ownership anytime for buyout_cents
   #   "license_buyout": simpler: they get an exclusive license with the fee and can buy full ownership
   #                     anytime for buyout_cents; no revenue share
-  ownership_model: "royalty"
+  ownership_model: "license_buyout"   # chosen 2026-11-30; "royalty" kept as an option
   royalty_percent: 2                  # PLACEHOLDER
   royalty_profit_threshold_cents: 10000000   # $100,000 annual net profit (PLACEHOLDER)
   buyout_cents: 200000                # $2,000 to buy full ownership of the brand assets (PLACEHOLDER)
